@@ -35,6 +35,15 @@ async function renderLayout() {
 }
 
 describe("root layout", () => {
+  it("lets search engines index the public pages only when the operator allows it", async () => {
+    vi.stubEnv("ORBIT_ALLOW_SEARCH_INDEXING", "true");
+    try {
+      expect((await generateMetadata()).robots).toEqual({ index: true, follow: true });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("has a sensible title, keeps the app out of search engines and supports light and dark", async () => {
     const metadata = await generateMetadata();
 
