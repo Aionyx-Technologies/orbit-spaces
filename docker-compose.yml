@@ -62,6 +62,7 @@ services:
       ORBIT_OPERATOR_NAME: ${ORBIT_OPERATOR_NAME:-}
       ORBIT_CONTACT_EMAIL: ${ORBIT_CONTACT_EMAIL:-}
       ORBIT_DATA_LOCATION: ${ORBIT_DATA_LOCATION:-}
+      ORBIT_ALLOW_SEARCH_INDEXING: ${ORBIT_ALLOW_SEARCH_INDEXING:-}
     depends_on:
       api:
         condition: service_healthy

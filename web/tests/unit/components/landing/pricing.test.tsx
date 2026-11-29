@@ -131,7 +131,7 @@ describe("Pricing", () => {
     expect(within(plus).queryByText(/Full history/)).not.toBeInTheDocument();
   });
 
-  it("shows Self-hosted as a free option with no button and no link", () => {
+  it("shows Self-hosted as a free option whose only link is to the source on GitHub", () => {
     renderPlain(<Pricing billingEnabled />);
 
     const strip = card("Self-hosted");
@@ -142,7 +142,10 @@ describe("Pricing", () => {
     ]) {
       expect(within(strip).getByText(text)).toBeInTheDocument();
     }
-    expect(within(strip).queryByRole("link")).not.toBeInTheDocument();
+    const links = within(strip).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAccessibleName("Get the code on GitHub");
+    expect(links[0]).toHaveAttribute("href", "https://github.com/Aionyx-Technologies/orbit-spaces");
     expect(within(strip).queryByText("Coming soon")).not.toBeInTheDocument();
   });
 

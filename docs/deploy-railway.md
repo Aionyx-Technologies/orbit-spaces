@@ -58,6 +58,7 @@ You need a Railway plan that allows volumes, a domain you control, and an SMTP a
      ORBIT_OPERATOR_NAME=<who runs this Orbit>
      ORBIT_CONTACT_EMAIL=<how to reach them>
      ORBIT_DATA_LOCATION=<where the data is stored, for example "Railway, US East">
+     ORBIT_ALLOW_SEARCH_INDEXING=true   # only for a public service you want found in search
      ```
 
 4. **caddy**

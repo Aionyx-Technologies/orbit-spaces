@@ -6,7 +6,9 @@ Two people who use different AI assistants cannot share work between them. One r
 
 Orbit is a small open-source service that both assistants connect to as a custom connector (an MCP server). Each person chooses what to share into a shared space. The other person's assistant can read only that. When someone asks, Orbit uses one LLM call to combine everything shared into a single plan, saved in the space and clearly marked as written by Orbit.
 
-The MVP exists to answer one question: **will pairs of people on different assistants keep sharing through Orbit after the first week?**
+![A shared Orbit space for a Goa trip: a plan written by Orbit with an open question under "To settle", and shared facts added by two people through ChatGPT and Grok.](docs/images/orbit-space.png)
+
+Orbit is built around one question: **will pairs of people on different assistants keep sharing through Orbit after the first week?**
 
 Orbit is a product of **Aionyx Technologies, Inc.**, a Delaware corporation, which runs the hosted service. Contact: [hello@orbitspaces.ai](mailto:hello@orbitspaces.ai).
 
@@ -91,7 +93,7 @@ ChatGPT / Grok / Claude                       Browser
 - **web** is only the screens. It has no database access and no business logic.
 - **Caddy** puts both behind one origin, gets HTTPS certificates automatically, and does not buffer streams.
 
-The design document is in [docs/superpowers/specs/2026-11-19-orbit-mvp-design.md](docs/superpowers/specs/2026-11-19-orbit-mvp-design.md).
+The original design, with its goals and non-goals, is in [the design document](docs/superpowers/specs/2026-11-19-orbit-mvp-design.md).
 
 ## What Orbit stores
 
@@ -125,7 +127,7 @@ Honest list of what this version does not do or cannot promise:
 - **No independent security review yet.** Sign-in and OAuth are built on the official MCP Python SDK and covered by automated tests, but a person other than the author still needs to review `api/orbit/auth/` and `api/orbit/oauth/` before real people use a public instance.
 - **Email depends on your provider.** Set up SPF and DKIM for the sending domain or sign-in links may land in spam. Some company mail systems open links before the person does; Orbit's sign-in link asks for one confirming click so a scanner cannot use it up.
 - **Tested on real services.** The Railway deployment, backups to real object storage, and connections from real ChatGPT, Grok and Claude accounts have been exercised end to end.
-- **Out of scope for the MVP:** push notifications, a mobile app, billing, team admin, permission levels beyond member or not, and Orbit answering questions in place of the assistant.
+- **Not built yet:** push notifications, a mobile app, the Team plan and team admin, permission levels beyond member or not, and Orbit answering questions in place of the assistant. Free and Plus plans are live on the hosted service; a copy you run yourself has billing off unless you add Stripe keys.
 
 ## Security
 
@@ -141,8 +143,8 @@ GNU Affero General Public License v3.0 only (AGPL-3.0-only). See [LICENSE](LICEN
 
 If you change Orbit and let other people use your copy over a network, the licence requires you to offer them the source code of your version. The web app links to the source from the landing page footer and the terms page; point `SOURCE_URL` in `web/lib/legal.ts` at your own repository when you run a modified copy.
 
-The web app bundles two typefaces under the SIL Open Font License 1.1: Geist and Instrument Serif. Their licence texts are next to the font files in `web/app/fonts/`.
+The web app bundles the Geist typeface under the SIL Open Font License 1.1. Its licence text is next to the font file in `web/app/fonts/`.
 
-The ChatGPT, Codex, Claude and Grok logos belong to OpenAI, Anthropic and xAI. They appear in the web app only to show which assistants Orbit works with, they are not covered by the Apache-2.0 licence, and Orbit is not affiliated with or endorsed by those companies. The vector artwork comes from the MIT-licensed [LobeHub Icons](https://github.com/lobehub/lobe-icons) set (Copyright © 2023 LobeHub). The Cursor, Muse, OpenClaw, Hermes Agent and Wabi logos in `web/public/assistants/` belong to their owners and are used on the same terms.
+The ChatGPT, Codex, Claude and Grok logos belong to OpenAI, Anthropic and xAI. They appear in the web app only to show which assistants Orbit works with, they are not covered by the AGPL-3.0 licence, and Orbit is not affiliated with or endorsed by those companies. The vector artwork comes from the MIT-licensed [LobeHub Icons](https://github.com/lobehub/lobe-icons) set (Copyright © 2023 LobeHub). The Cursor, Muse, OpenClaw, Hermes Agent and Wabi logos in `web/public/assistants/` belong to their owners and are used on the same terms.
 
 Orbit and the Orbit name are © 2026 Aionyx Technologies, Inc.

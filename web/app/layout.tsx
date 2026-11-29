@@ -5,6 +5,7 @@ import { sansFont } from "@/app/fonts";
 import type { RootLayoutProps } from "@/app/layout.types";
 import { SkipLink } from "@/components/layout/skip-link";
 import { Providers } from "@/components/providers";
+import { NO_INDEX, searchIndexingAllowed } from "@/lib/search-indexing";
 import { siteUrl } from "@/lib/site-url";
 import { parseTheme, THEME_COOKIE, themeAttribute } from "@/lib/theme";
 
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: SITE_NAME,
     title: { default: SHARE_TITLE, template: `%s · ${SITE_NAME}` },
     description: SHARE_DESCRIPTION,
-    robots: { index: false, follow: false },
+    robots: searchIndexingAllowed() ? { index: true, follow: true } : NO_INDEX,
     openGraph: {
       type: "website",
       siteName: SITE_NAME,

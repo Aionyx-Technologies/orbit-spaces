@@ -88,6 +88,7 @@ Everything is an environment variable, read from `.env` by Docker Compose. `dock
 | `BACKUP_HOUR_UTC` | no | `3` | Hour (0 to 23, UTC) after which the nightly backup runs. |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | with backups | empty | Credentials for the bucket. Orbit uses the standard AWS client, which reads these. |
 | `ORBIT_OPERATOR_NAME`, `ORBIT_CONTACT_EMAIL`, `ORBIT_DATA_LOCATION` | no | empty | Shown on the privacy page: who runs this Orbit, how to reach them, and where the data is stored. Fill these in before inviting anyone. |
+| `ORBIT_ALLOW_SEARCH_INDEXING` | no | empty | Set to `true` to let search engines index the public pages (home, setup, privacy, terms, data policy, disclaimer). `robots.txt` then lists them with a `sitemap.xml`. Signed-in pages and invite links are never indexed. Left empty, every page asks search engines to stay away. Link previews work either way. |
 
 To take payments, follow [Payments (Stripe)](#payments-stripe).
 

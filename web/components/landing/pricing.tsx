@@ -1,7 +1,8 @@
-import { CheckIcon } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon } from "lucide-react";
 
 import type { PricingProps } from "@/components/landing/pricing.types";
 import { buttonVariants } from "@/components/ui/button";
+import { SOURCE_URL } from "@/lib/legal";
 import { cn } from "@/lib/utils";
 
 type Plan = Readonly<{
@@ -206,6 +207,13 @@ export function Pricing({ billingEnabled = false }: PricingProps) {
           <p className="text-pretty text-muted-foreground">
             For people who want to run Orbit on their own server.
           </p>
+          <a
+            href={SOURCE_URL}
+            className={cn(buttonVariants({ variant: "outline" }), "mt-3 self-start")}
+          >
+            Get the code on GitHub
+            <ArrowUpRightIcon aria-hidden="true" />
+          </a>
         </div>
         <ul className="flex flex-col gap-2.5 text-[0.9375rem] md:max-w-sm">
           {SELF_HOSTED_FEATURES.map((feature) => (
