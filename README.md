@@ -6,8 +6,6 @@ Two people who use different AI assistants cannot share work between them. One r
 
 Orbit is a small open-source service that both assistants connect to as a custom connector (an MCP server). Each person chooses what to share into a shared space. The other person's assistant can read only that. When someone asks, Orbit uses one LLM call to combine everything shared into a single plan, saved in the space and clearly marked as written by Orbit.
 
-![A shared Orbit space for a Goa trip: a plan written by Orbit with an open question under "To settle", and shared facts added by two people through ChatGPT and Grok.](docs/images/orbit-space.png)
-
 **Watch the 60-second video.** Alex shares from Muse, Blake shares from Grok, and both land in one space the whole group can see.
 
 [![Play the 60-second Orbit video: Alex shares a day trip from Muse and Blake saves the budget from Grok, both into one shared Orbit space.](docs/images/orbit-video-poster.jpg)](https://github.com/Aionyx-Technologies/orbit-spaces/releases/download/v0.1.0/orbit-release-1920x1080.mp4)
