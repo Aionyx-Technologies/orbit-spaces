@@ -5,4 +5,5 @@ export type SpaceHeaderProps = Readonly<{
   space: Pick<SpaceDetail, "id" | "name" | "members" | "is_creator" | "created_at" | "template">;
   status: ConnectionStatus;
   onTemplateSaved: (template: Template) => void;
+  onRenamed?: (name: string) => void;
 }>;

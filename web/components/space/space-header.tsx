@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { plural } from "@/lib/format";
 import { ownerIdOf } from "@/lib/members";
 
-export function SpaceHeader({ space, status, onTemplateSaved }: SpaceHeaderProps) {
+export function SpaceHeader({ space, status, onTemplateSaved, onRenamed }: SpaceHeaderProps) {
   const description = space.template.description.trim();
   return (
     <div className="flex flex-col gap-5">
@@ -51,6 +51,7 @@ export function SpaceHeader({ space, status, onTemplateSaved }: SpaceHeaderProps
             isCreator={space.is_creator}
             template={space.template}
             onTemplateSaved={onTemplateSaved}
+            onRenamed={onRenamed}
           />
         </div>
       </div>
