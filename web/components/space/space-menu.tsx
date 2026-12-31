@@ -1,9 +1,16 @@
 "use client";
 
-import { DownloadIcon, EllipsisIcon, LayoutTemplateIcon, Trash2Icon } from "lucide-react";
+import {
+  DownloadIcon,
+  EllipsisIcon,
+  LayoutTemplateIcon,
+  PencilIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { useState } from "react";
 
 import { DeleteSpaceDialog } from "@/components/space/delete-space-dialog";
+import { RenameSpaceDialog } from "@/components/space/rename-space-dialog";
 import type { SpaceMenuProps } from "@/components/space/space-menu.types";
 import { EditTemplateDialog } from "@/components/templates/edit-template-dialog";
 import { Button } from "@/components/ui/button";
@@ -21,7 +28,9 @@ export function SpaceMenu({
   isCreator,
   template,
   onTemplateSaved,
+  onRenamed,
 }: SpaceMenuProps) {
+  const [renaming, setRenaming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState(false);
 
@@ -34,6 +43,10 @@ export function SpaceMenu({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
+          <DropdownMenuItem onSelect={() => setRenaming(true)}>
+            <PencilIcon aria-hidden="true" />
+            Rename space
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => setEditingTemplate(true)}>
             <LayoutTemplateIcon aria-hidden="true" />
             Edit template
@@ -55,6 +68,13 @@ export function SpaceMenu({
           ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
+      <RenameSpaceDialog
+        spaceId={spaceId}
+        spaceName={spaceName}
+        open={renaming}
+        onOpenChange={setRenaming}
+        onRenamed={onRenamed}
+      />
       <EditTemplateDialog
         spaceId={spaceId}
         template={template}

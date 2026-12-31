@@ -101,6 +101,18 @@ def read_space(
     )
 
 
+@router.patch("/spaces/{space_id}")
+def rename_space(
+    space_id: str,
+    body: schemas.RenameSpaceIn,
+    user: CurrentUser,
+    db: DbSession,
+    runtime: RuntimeDep,
+) -> schemas.SpaceNameOut:
+    renamed = spaces_service.rename_space(db, runtime.env, Actor.web(user.id), space_id, body.name)
+    return schemas.SpaceNameOut(name=renamed.name)
+
+
 @router.post("/spaces/{space_id}/read", status_code=204)
 def mark_space_read(
     space_id: str, user: CurrentUser, db: DbSession, runtime: RuntimeDep

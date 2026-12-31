@@ -247,6 +247,16 @@ class CreateSpaceIn(BaseModel):
     facts: list[CreateSpaceFactIn] = Field(default=[], max_length=TEMPLATE_FACTS_MAX)
 
 
+class RenameSpaceIn(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    name: str = ""
+
+
+class SpaceNameOut(BaseModel):
+    name: str
+
+
 class FactOut(BaseModel):
     key: str
     value: str

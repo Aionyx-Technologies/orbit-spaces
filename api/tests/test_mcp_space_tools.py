@@ -55,6 +55,7 @@ async def test_the_new_tools_are_described_for_assistants(
         "share_to_space",
         "remember_in_space",
         "rename_fact_in_space",
+        "rename_space",
         "forget_in_space",
         "get_fact_history",
         "synthesize_space",
@@ -84,6 +85,7 @@ async def test_the_new_tools_are_described_for_assistants(
         "invite_to_space",
         "retract_item",
         "rename_fact_in_space",
+        "rename_space",
         "forget_in_space",
         "synthesize_space",
         "accept_invitation",
@@ -118,6 +120,7 @@ async def test_the_new_tools_are_described_for_assistants(
         "draft_template": {"purpose"},
         "update_space_template": {"name"},
         "rename_fact_in_space": {"key", "new_key"},
+        "rename_space": {"name"},
         "forget_in_space": {"key"},
         "get_fact_history": set(),
     }

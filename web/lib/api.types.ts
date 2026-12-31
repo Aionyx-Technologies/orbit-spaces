@@ -275,6 +275,10 @@ export type FactHistory = {
   entries: FactEvent[];
 };
 
+export type SpaceRenamed = {
+  name: string;
+};
+
 export type Membership = {
   notify_email: boolean;
 };

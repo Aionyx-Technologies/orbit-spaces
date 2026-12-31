@@ -129,6 +129,10 @@ export function SpaceScreen({ me, initialSpace, initialFeed }: SpaceScreenProps)
     void refresh();
   }
 
+  function renamed(name: string) {
+    void update((current) => ({ ...current, name }));
+  }
+
   function notifyChanged(notifyEmail: boolean) {
     void update((current) => ({ ...current, notify_email: notifyEmail }));
   }
@@ -141,7 +145,12 @@ export function SpaceScreen({ me, initialSpace, initialFeed }: SpaceScreenProps)
   return (
     <SpaceMembersProvider members={space.members}>
       <div className="flex flex-col gap-10">
-        <SpaceHeader space={space} status={status} onTemplateSaved={templateSaved} />
+        <SpaceHeader
+          space={space}
+          status={status}
+          onTemplateSaved={templateSaved}
+          onRenamed={renamed}
+        />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-8">
           <div className="contents lg:flex lg:flex-col lg:gap-6">
             <div className="order-1">

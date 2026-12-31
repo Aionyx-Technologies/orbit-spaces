@@ -8,6 +8,7 @@ from datetime import datetime
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
+from orbit.db import rows_affected
 from orbit.errors import (
     AmbiguousSpace,
     Forbidden,
@@ -17,6 +18,7 @@ from orbit.errors import (
     NotFound,
     SpaceNotFound,
 )
+from orbit.events import SPACE_RENAMED, SpaceEvent
 from orbit.limits import SPACE_NAME_MAX, SPACES_PER_USER, TEMPLATE_FACTS_MAX
 from orbit.models import Invite, Item, Memory, Space, SpaceMember, User, new_id
 from orbit.services.billing_state import entitlements_for
@@ -256,6 +258,32 @@ def set_notify(db: Session, user_id: str, space_id: str, enabled: bool) -> bool:
     membership.notify_email = enabled
     db.commit()
     return enabled
+
+
+@dataclass(frozen=True)
+class SpaceRename:
+    old_name: str
+    name: str
+
+
+def rename_space(db: Session, env: Env, actor: Actor, space_id: str, name: str) -> SpaceRename:
+    space = require_member(db, actor.user_id, space_id)
+    clean_name = clean_single_line(name, "Space name", SPACE_NAME_MAX)
+    old_name = space.name
+    if clean_name == old_name:
+        return SpaceRename(old_name=old_name, name=clean_name)
+    # Conditional, so a rename racing with a delete cannot put a name back on a purged space.
+    result = db.execute(
+        update(Space)
+        .where(Space.id == space_id, Space.deleted_at.is_(None))
+        .values(name=clean_name)
+    )
+    if not rows_affected(result):
+        db.rollback()
+        raise SpaceNotFound("Space not found.")
+    db.commit()
+    env.events.publish(SpaceEvent(SPACE_RENAMED, space_id))
+    return SpaceRename(old_name=old_name, name=clean_name)
 
 
 def purge_space(db: Session, space: Space, now: datetime) -> None:

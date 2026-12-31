@@ -16,6 +16,7 @@ MEMBER_JOINED = "member_joined"
 TEMPLATE_CHANGED = "template_changed"
 PROFILE_CHANGED = "profile_changed"
 INVITES_CHANGED = "invites_changed"
+SPACE_RENAMED = "space_renamed"
 RESYNC = "resync"
 
 

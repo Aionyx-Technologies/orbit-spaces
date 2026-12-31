@@ -6,4 +6,5 @@ export type SpaceMenuProps = Readonly<{
   isCreator: boolean;
   template: Template;
   onTemplateSaved: (template: Template) => void;
+  onRenamed?: (name: string) => void;
 }>;

@@ -408,6 +408,27 @@ def build_mcp_server(deps: McpDeps) -> MCPServer:
         return run(handler)
 
     @server.tool(
+        name="rename_space",
+        title="Rename a space",
+        description=(
+            "Change the name of an Orbit space. Everyone in the space sees the new name. Any "
+            "member can do this. Use this ONLY when the person explicitly asks you to rename a "
+            "space."
+        ),
+        annotations=WRITE_IDEMPOTENT,
+    )
+    def rename_space(
+        name: Annotated[str, Field(description="The new name, at most 100 characters.")],
+        space_id: Annotated[str | None, Field(description=SPACE_ID_HELP)] = None,
+    ) -> str:
+        def handler(db: Session, principal: Principal) -> str:
+            resolved = resolve(db, principal, space_id)
+            renamed = spaces_service.rename_space(db, deps.env, principal.actor(), resolved, name)
+            return render.render_space_renamed(renamed.old_name, renamed.name)
+
+        return run(handler)
+
+    @server.tool(
         name="invite_to_space",
         title="Invite someone to a space",
         description=(

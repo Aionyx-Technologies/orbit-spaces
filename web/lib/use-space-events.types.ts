@@ -7,6 +7,7 @@ export const SPACE_EVENT_TYPES = [
   "template_changed",
   "profile_changed",
   "invites_changed",
+  "space_renamed",
 ] as const;
 
 export type SpaceEventType = (typeof SPACE_EVENT_TYPES)[number];

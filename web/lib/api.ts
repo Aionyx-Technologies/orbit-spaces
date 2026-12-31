@@ -25,6 +25,7 @@ import type {
   SignInResult,
   SignOutResult,
   SpaceDetail,
+  SpaceRenamed,
   SpaceSuggestion,
   SpaceSummary,
   SpaceTemplateChoice,
@@ -209,6 +210,8 @@ export const api = {
     get: (spaceId: string) => requestJson<SpaceDetail>("GET", spacePath(spaceId)),
     setTemplate: (spaceId: string, template: TemplateInput) =>
       requestJson<Template>("PUT", `${spacePath(spaceId)}/template`, { json: template }),
+    rename: (spaceId: string, name: string) =>
+      requestJson<SpaceRenamed>("PATCH", spacePath(spaceId), { json: { name } }),
     remove: (spaceId: string) => requestVoid("DELETE", spacePath(spaceId)),
     markRead: (spaceId: string) => requestVoid("POST", `${spacePath(spaceId)}/read`),
     setNotify: (spaceId: string, notifyEmail: boolean) =>
