@@ -1,35 +1,23 @@
-import { cleanup, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { useSpaceEvents } from '@/lib/use-space-events';
-
-const sources: FakeSource[] = [];
-
-class FakeSource extends EventTarget {
-  static CLOSED = 2;
-  readyState = 1;
-  onopen: unknown = null;
-  onerror: unknown = null;
-  constructor() {
-    super();
-    sources.push(this);
-  }
-  close() {}
-}
+import { useSpaceEvents } from "@/lib/use-space-events";
+import { FakeEventSource } from "@/tests/unit/helpers/fake-event-source";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  FakeEventSource.reset();
 });
 
-describe('space rename event', () => {
-  it('passes a space_renamed event on to the open space page', () => {
-    vi.stubGlobal('EventSource', FakeSource);
+describe("space rename event", () => {
+  it("passes a space_renamed event on to the open space page", () => {
+    vi.stubGlobal("EventSource", FakeEventSource);
     const onEvent = vi.fn();
-    renderHook(() => useSpaceEvents('s1', { onEvent, onResync: vi.fn() }));
+    renderHook(() => useSpaceEvents("s1", { onEvent, onResync: vi.fn() }));
 
-    sources[0].dispatchEvent(new MessageEvent('space_renamed', { data: '{}' }));
+    FakeEventSource.latest.emit("space_renamed", {});
 
-    expect(onEvent).toHaveBeenCalledWith({ type: 'space_renamed', data: {} });
+    expect(onEvent).toHaveBeenCalledWith({ type: "space_renamed", data: {} });
   });
 });
